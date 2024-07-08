@@ -112,7 +112,7 @@ Note that you will want to utilize `Model` to reflect the **current** list of de
 
 Also, remember that Spring MVC is included as part of Spring Web.
 
-Note that you can use Thymeleaf for your templating engine to construct a simple view.
+Note that you can use Thymeleaf for your templating engine to construct a very simple view.  Remember from the material that we have already covered where Thymeleaf will look for files - in the `resources/templates` folder and also `resources/static` for static html files as well.
 
 
 Now, you will also need a view helper class that will help you translate from the Game domain class to a view - go ahead and create a class called GameView inside your adapter.in.web folder.  This file will need a static method that will translate a Game object into a view.  You will want something like this - note that you will likely need some helper methods which we have listed here:
