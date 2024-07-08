@@ -35,7 +35,7 @@ Next, we have a core part of the pom here, namely the _parent_:
 
 Of course, **we’re using the Boot parent here**, which defines dependencies, plugins, properties that our project will inherit.
 
-This greatly simplifies the configuration of our project, as no longer have to define all these explicitly.
+This greatly simplifies the configuration of our project, as no longer have to define all these explicitly.  Note that spring boot starter parent itself does not actually download any dependencies - rather it defines configurations for Maven.
 
 Now we’re reached the _dependencies_ section, which is where things get interesting.  Of note is this dependency:
 
@@ -71,13 +71,15 @@ These are dependencies that allows us to use logging, annotation, serialization 
 # Building out a web view in Spring
 
 ## Step 1
-Now that we've done an overview of the project, your goal is to add a web "view" using Spring Boot to the Blackjack game - because currently it can only be played in the console.  So, you will need to add a new package called `adapter.in.web` for our web adapter. This should live in the same `com.intuit.blackjack` package as our other adapter for the console view of the application.  
+Now that we've done an overview of the project, your goal is to add a web "view" using Spring Boot to the Blackjack game - because currently it can only be played in the console.  So, you will need to **create a new package called `adapter.in.web` for our web adapter**. This should live in the same `com.intuit.blackjack` package as our other adapter for the console view of the application.  
 
 Remember that we are using hexagonal architecture here - where adapters essentially "adapt" the domain to their respective way of playing the game - whether it's the console or the web view.  This allows for re-use of the domain classes and a much better separation of concerns, along with making it easier to write better tests.
 
 You will notice the `src/main/java/com/intuit/blackjack/BlackjackGameApplication.java` - this is the driving class for Spring boot as you can see from the annotation.
 
-**_You need to:_** add a bean to this class - try to figure out what to add as a bean
+**_You need to:_** add a bean to this class - try to figure out what should be added as a bean.
+
+Then, inside the web package that you create you will need to create a controller class and a web view
 
 
 
