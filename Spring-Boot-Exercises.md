@@ -110,9 +110,17 @@ In this page, you will want to direct to another page to display the final outco
 
 Note that you will want to utilize `Model` to reflect the **current** list of dealer cards and player cards.  Remember The reference to the Model in Spring MVC controller methods is automatically managed by Spring’s web framework. By providing this and other similar facilities, Spring enables clean, straightforward interactions between controllers and views, emphasizing separation of concerns and making your code easier to manage and maintain.
 
+What Happens Behind the Scenes
+When the Dispatcher Servlet handles a request that comes in to a controller method which declares a Model object as part of it's parameter list:
+
+It checks the method parameters and recognizes the need for a Model object.
+Spring then prepares a Model instance and injects it into the method call.
+Any attributes added to the Model are then available to the view that renders the response.
+
 Also, remember that Spring MVC is included as part of Spring Web.
 
 Note that you can use Thymeleaf for your templating engine to construct a very simple view.  Remember from the material that we have already covered where Thymeleaf will look for files - in the `resources/templates` folder and also `resources/static` for static html files as well.
+
 
 
 Now, you will also need a view helper class that will help you translate from the Game domain class to a view - go ahead and create a class called GameView inside your adapter.in.web folder.  This file will need a static method that will translate a Game object into a view.  You will want something like this - note that you will likely need some helper methods which we have listed here:
