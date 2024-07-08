@@ -93,13 +93,24 @@ You will need 3 pages for your view:
 
 1. a static starter page which can be your index.html, which is the entrypoint to playing the game - you can simply add a `start game` button here. 
 
-2. a page to play the game in - call it blackjack.html.  This   3. 
+2. a page to play the game in - call it blackjack.html.  Here you will want to display both the dealer cards and the player's cards.  And, you will want to have **buttons for hit and stand **- and handle those in your controller of course.  
 
+This page will also have to reference the Model, which you will have to update in your controller appropriately.
+
+You can use Thymeleaf or React - it's up to you!  But the examples we have covered thus far in the class should be of great help in doing this.
+
+In this page, you will want to direct to another page to display the final outcome of the game once the game is finished.  That will be the 3rd page.
+
+3. The "done" page - shows the outcome of the game.
+
+Note that you will want to utilize `Model` to reflect the **current** list of dealer cards and player cards.  Remember The reference to the Model in Spring MVC controller methods is automatically managed by Spring’s web framework. By providing this and other similar facilities, Spring enables clean, straightforward interactions between controllers and views, emphasizing separation of concerns and making your code easier to manage and maintain.
+
+Also, remember that Spring MVC is included as part of Spring Web.
 
 Note that you can use Thymeleaf for your templating engine to construct a simple view.
 
 
-Now, you will need a view - go ahead and create a class called GameView inside your adapter.in.web folder.  This file will need a static method that will translate a Game object into a view.  You will want something like this - note that you will likely need some helper methods which we have listed here:
+Now, you will also need a view helper class that will help you translate from the Game domain class to a view - go ahead and create a class called GameView inside your adapter.in.web folder.  This file will need a static method that will translate a Game object into a view.  You will want something like this - note that you will likely need some helper methods which we have listed here:
 
 ```
 public class GameView{ 
@@ -130,19 +141,9 @@ public class GameView{
 
 ```
 
-
-
-
-
-
-
-
-
-
-
 Note that we never actually defined component scanning explicitly. This is because @SpringBootApplication is already using the annotation. If we go to the @SpringBootApplication definition (In Intellij: View > Jump to Source), we'll see that is includes the @ComponentScan annotation.
 
-By default, this scans classes in the same package or below. In our case, this is the com.baeldung.ls package and all the packages below it. If we want to scan a specific package, we can specify it using the basePackages attribute.
+By default, this scans classes in the same package or below. In our case, this is the com.intuit.blackjack package and all the packages below it. If we want to scan a specific package, we can specify it using the basePackages attribute.
 
 
 
