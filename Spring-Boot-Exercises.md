@@ -77,9 +77,66 @@ Remember that we are using hexagonal architecture here - where adapters essentia
 
 You will notice the `src/main/java/com/intuit/blackjack/BlackjackGameApplication.java` - this is the driving class for Spring boot as you can see from the annotation.
 
-**_You need to:_** add a bean to this class - try to figure out what should be added as a bean.
+**_You need to:_** add a bean to this class - try to figure out what should be added as a bean.  Hint: take a look at the Blackjack.java class which drives the console "way" of playing the game, as you build out the "web" way/adapter classes.
 
-Then, inside the web package that you create you will need to create a controller class and a web view
+Then, inside the web package that you create you will need to create a controller class and a web view as well. For the controller class, name it `BlackjackController`.  This is where you will need to define your @PostMapping (s) and @GetMapping (s).  Add methods for `startGame`, `gameView`, `hitCommand`, `doneView`, `standCommand` - and map all of these to either a postmapping or getmapping.
+
+The controller class constructor should be autowired to the bean that you create in the BlackjackGameApplication.java.  We wont tell you exactly what that bean should be, try to figure it out on your own!
+
+Inside your controller, you will need to update the Model as you go to respond to the 
+
+Note that you can use Thymeleaf for your templating engine to construct a simple view.
+
+## Step 1a - building the view
+
+You will need 3 pages for your view:
+
+1. a static starter page which can be your index.html, which is the entrypoint to playing the game - you can simply add a `start game` button here. 
+
+2. a page to play the game in - call it blackjack.html.  This   3. 
+
+
+Note that you can use Thymeleaf for your templating engine to construct a simple view.
+
+
+Now, you will need a view - go ahead and create a class called GameView inside your adapter.in.web folder.  This file will need a static method that will translate a Game object into a view.  You will want something like this - note that you will likely need some helper methods which we have listed here:
+
+```
+public class GameView{ 
+
+  private List<String> dealerCards;
+  private List<String> playerCards;
+
+  public static GameView of(Game game) {
+    //YOU fill in the blanks here
+    }
+   
+  
+   private static String displayOf(Card card) {
+          //YOU fill in the blanks here
+    }
+
+    public List<String> getDealerCards() {
+        return dealerCards;
+    }
+
+
+    public List<String> getPlayerCards() {
+        return playerCards;
+    }
+
+
+
+
+```
+
+
+
+
+
+
+
+
 
 
 
