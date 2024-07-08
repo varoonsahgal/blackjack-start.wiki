@@ -71,7 +71,7 @@ These are dependencies that allows us to use logging, annotation, serialization 
 # Building out a web view in Spring
 
 ## Step 1
-Now that we've done an overview of the project, your goal is to add a web "view" using SpringB to the Blackjack game - because currently it can only be played in the console.  So, you will need to add a new package called `adapter.in.web` for our web adapter. This should live in the same `com.intuit.blackjack` package as our other adapter for the console view of the application.  
+Now that we've done an overview of the project, your goal is to add a web "view" using Spring Boot to the Blackjack game - because currently it can only be played in the console.  So, you will need to add a new package called `adapter.in.web` for our web adapter. This should live in the same `com.intuit.blackjack` package as our other adapter for the console view of the application.  
 
 Remember that we are using hexagonal architecture here - where adapters essentially "adapt" the domain to their respective way of playing the game - whether it's the console or the web view.  This allows for re-use of the domain classes and a much better separation of concerns, along with making it easier to write better tests.
 
