@@ -68,6 +68,11 @@ org.hibernate.validator:hibernate-validator:jar:6.0.17.Final:compile
 These are dependencies that allows us to use logging, annotation, serialization and database-related functionality that we'll usually need in any reasonable application. If we were using pure Spring, we would have to add those artifacts manually to our _pom.xml_.
 
 
+Note that we never actually defined component scanning explicitly. This is because the @SpringBootApplication annotation is already using the annotation. If we go to the @SpringBootApplication definition (In Intellij: View > Jump to Source), we'll see that is includes the @ComponentScan annotation.
+
+By default, this scans classes in the same package or below. In our case, this is the com.intuit.blackjack package and all the packages below it. If we want to scan a specific package, we can specify it using the basePackages attribute.
+
+
 # Building out a web view in Spring
 
 ## Step 1
@@ -140,10 +145,6 @@ public class GameView{
 
 
 ```
-
-Note that we never actually defined component scanning explicitly. This is because @SpringBootApplication is already using the annotation. If we go to the @SpringBootApplication definition (In Intellij: View > Jump to Source), we'll see that is includes the @ComponentScan annotation.
-
-By default, this scans classes in the same package or below. In our case, this is the com.intuit.blackjack package and all the packages below it. If we want to scan a specific package, we can specify it using the basePackages attribute.
 
 
 
