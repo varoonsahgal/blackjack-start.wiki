@@ -118,7 +118,7 @@ public class GameResultDto {
 
 4. Add a static method named from that takes a Game parameter and translates the game information and stores the result in the fields. This is similar to the GameView (in the Web Adapter) where the .of(Game) method translates the Game into a GameView DTO.
 
-5. Create an  interface that extends a Spring Data JPA repository interface, like JpaRepository: 
+5. Create an interface that extends a Spring Data JPA repository interface, like JpaRepository: 
 
 ```java
 package com.intuit.blackjack.adapter.out.gamemonitor;
@@ -129,37 +129,37 @@ public interface GameResultRepository extends JpaRepository<GameMonitorEntity, L
 }
 ```
 
-Note that Spring Boot, through Spring Data JPA, automatically detects this interface during the component scan and provides the necessary implementation.
+Note that Spring Boot, through Spring Data JPA, automatically detects this interface during the component scan and provides the necessary implementation utilizing our H2 database whenever you instantiate an object of type GameResultRepository.
 
-The generated implementation includes all the CRUD methods defined in JpaRepository, such as save(), findById(), findAll(), deleteById(), and more.  This is KEY, so you don't have to implement this stuff yourself and write SQL! Amazing right?  Well, first get it working!
+So, we will use H2 as our in-memory database as we have done before, so be sure to provide the same settings that we have used in the past in your application.properties file as well.  Spring will autodetect and wire up the H2 database based on those settings for you.
+
+
+The generated implementation includes all the CRUD methods defined in JpaRepository, such as save(), findById(), findAll(), deleteById(), and more.  This is KEY, so you don't have to implement this stuff yourself and write SQL! Amazing right?  
 
 
 6. Then, provide an implementation of the Game Monitor class that implements roundcompleted and invokes the methods that JPA gives you for free:
 
-public class GameResultService {
+```
+public class PersistGameMonitor implements GameMonitor {
 
     private final GameResultRepository gameResultRepository;
 
+  
+    roundCompleted(){
+      //TODO: your code here - utilize the gameResultRepository and the DTO to add entries to the database
     
-
+    }
 
 ```
 
 
-
-
-5. Create an PersistGameMonitor class that implements the GameMonitor interface (also in the adapter.out.gamemonitor sub-package).
-
-The roundCompleted method should convert the incoming Game parameter to a DTO.  Then, you will want to send that DTO to the database
-
-
-Let's use H2 as our in-memory database as we have done before, so be sure to provide the same settings that we have used in the past in your application.properties file as well.
+The roundCompleted method should convert the incoming Game parameter to a DTO.  Then, you will want to send that DTO to the database utilizing the methods that jpa gives you.
 
 
 
 
 
-Then, use a 
+
 
 Your goal in this step is to implement a JPA concrete implementation that sends the game's result to a table:
 
