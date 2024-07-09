@@ -156,6 +156,7 @@ public class PersistGameMonitor implements GameMonitor {
 The roundCompleted method should convert the incoming Game parameter to a DTO.  Then, you will want to send that DTO to the database utilizing the methods that jpa gives you.
 
 
+7. Change the createGame method in the BlackjackGameApplication so that an instance of your PersistGameMonitor is passed in to the Game's constructor. 
 
 
 # Summary
