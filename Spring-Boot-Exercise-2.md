@@ -10,9 +10,11 @@ The answer is no we would not want to do that, because then we would be essentia
 
 So, how would we persist data while retaining the purity of our domain classes??
 
-Essentially, this is 
+Essentially, this is what we are trying to accomplish at a high level - where persistence/databases are considered "infrastructure":
 
 <img width="1220" alt="Screenshot 2024-07-09 at 12 38 51 PM" src="https://github.com/varoonsahgal/blackjack-start/assets/25653204/1c6960f9-c834-4029-8826-a17a5cb03b45">
+
+[Source Here](https://www.baeldung.com/hexagonal-architecture-ddd-spring)
 
 
 Well, we would use something called a DTO
