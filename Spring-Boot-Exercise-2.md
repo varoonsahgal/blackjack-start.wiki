@@ -4,6 +4,33 @@ Thus far, we have added a web "adapter" to our Blackjack application.  Now, what
 
 Let's explore that.
 
+
+# Goal
+Using the Port concept from Hexagonal Architecture, we'll create an interface to define how the information will be sent to the external service.
+
+# Create a Port - an interface
+
+Create a new interface that will define our ideal way to communicate with the external service. Add the following interface to the com.intuit.blackjack.domain.port package - create the package as well:
+
+``` java
+public interface GameMonitor {
+  void roundCompleted(Game game);
+}
+```
+
+An implementation will be passed in to the Game class, so modify its constructor to accept a GameMonitor reference. Since we already have a constructor that takes a parameter, we'll create a two-argument constructor.
+
+```java
+// add to Game.java
+private GameMonitor gameMonitor;
+
+public Game(Deck deck, GameMonitor gameMonitor) {
+  // assign Deck & GameMonitor to private final fields
+}
+```
+
+
+
 First, a question: would you want to modify the domain classes to persist data?  Perhaps we could add an @Entity annotation to one of our domain classes? Think about why or why not...
 
 The answer is no we would not want to do that, because then we would be essentially making our domain classes "impure", and they would only be able to be used by our web adapter and not our console adapter (and that includes any future adapters).
