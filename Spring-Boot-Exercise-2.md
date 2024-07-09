@@ -158,15 +158,11 @@ The roundCompleted method should convert the incoming Game parameter to a DTO.  
 
 
 
+# Summary
 
 
 
-Your goal in this step is to implement a JPA concrete implementation that sends the game's result to a table:
-
-
-
-
-Well, we would need a few things:
+To summarize here are they key elements that we are using and why:
 
 1. DTO (Data Transfer Object): This will represent the data structure used to transfer data between the layers of the application.  In our case, our DTO will have the details of the game outcome - so something like this:
 
@@ -183,11 +179,7 @@ The DTO should live outside the domain of course, in an adapter package.  So, pu
 
 2. Port: An interface that defines the operations related to persisting and retrieving data. It will reside in the domain layer.
 
-The problem is that the adapter
 
-
-3. Adapter: The implementation of the port that uses JPA to persist and retrieve data. It will reside in the infrastructure layer.
-
-We would need a concrete implementation of 
+3. Adapter: The implementation of the port. This uses JPA to persist and retrieve data. It will reside in the infrastructure layer outside of our domain of course
 
 
