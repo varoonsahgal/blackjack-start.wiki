@@ -13,14 +13,26 @@ Now, when someone clicks the `Play New Game` button, you will need to handle tha
 
 #  Using Prototype Beans
 
-By default, the scope of a bean is singleton, which means that 
+By default, the scope of a bean is singleton.  What does that mean?  Well, a singleton bean has these 3 characteristics:
 
-Objective: Enhance the Blackjack application to use prototype beans to manage game state and allow starting a new game without restarting the server.
+1. Single Instance: Only one instance of the bean is created and managed by the Spring container.
+2. Shared Instance: The same instance is reused throughout the application whenever the bean is required.
+3. Default Scope: Singleton is the default bean scope in Spring. If no scope is explicitly specified, Spring treats the bean as a singleton.
 
-Step 1: Change the Scope of the Game Bean
-Update the configuration to define the Game bean with prototype scope.
-Step 2: Update the Controller to Use ObjectFactory
+So, earlier we used a singleton bean to achieve our objective.  Now, you want to use a `prototype` bean to see the difference.  Here are the steps to follow:
+
+
+# Step 1: Change the Scope of the Game Bean
+Go ahead and update the configuration to define the Game bean with prototype scope.
+
+# Step 2: Update the Controller to Use ObjectFactory
 Inject ObjectFactory<Game> into your controller.
-Modify your controller to use ObjectFactory to get a new instance of the Game bean when starting a new game.
+
+What is `ObjectFactory`? 
+
+`ObjectFactory` is a Spring framework interface used to retrieve beans from the Spring IoC container. It provides a way to get a new instance of a bean whenever needed, especially useful for prototype-scoped beans.
+
+# Step 3: Modify your controller 
+Go ahead and modify your controller to use ObjectFactory to get a new instance of the Game bean when starting a new game.
 
 
