@@ -33,6 +33,10 @@ public class GameConfig {
 
 ```
 
+This code will create a `GameConfig` bean which has `minimumBet` as a property within a configuration class.  So, the GameConfig class will be a Spring bean, and its properties (like minimumBet) will be populated with values from the external configuration (such as application.properties).
+
+This means that `minimumBet` itself is not a bean, but `GameConfig` is!
+
 In a typical Spring application, configuration classes are often placed in a separate package dedicated to configuration. This could be a package named config or configuration. This helps in keeping the configuration-related classes organized and separate from the business logic (domain) and other concerns (adapters).
 
 The package structure will look something like this:
@@ -53,6 +57,19 @@ src/main/java/com/intuit/blackjack
     │       └── gamemonitor
     └── BlackjackGameApplication.java
 ```
+
+
+The @Configuration annotation indicates that the class can be used by the Spring IoC container as a source of bean definitions. It is a specialized form of the @Component annotation, which allows for more fine-grained control over bean definitions.
+
+
+# @ConfigurationProperties(prefix = "game")
+The @ConfigurationProperties annotation is used to bind the properties defined in a properties file (like application.properties or application.yml) to a Java class. The prefix attribute specifies the prefix of the properties that should be bound to the fields of the class.
+
+So, in this case the any property defined in the application.properties file that starts with the word `game` is  
+
+# Key Points:
+Property Binding: Automatically binds properties from a properties file to fields in a Java class.
+Prefix: The prefix attribute specifies the prefix of the properties to bind.
 
 
 
