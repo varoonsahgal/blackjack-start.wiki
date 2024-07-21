@@ -1,4 +1,4 @@
-# Clearing the bean state
+# Clearing the Game state
 
 Currently, our Blackjack application can only be played once.  If you want to play again, you would have to restart the server to clear out the Game bean.
 
@@ -11,9 +11,4 @@ We will also need a method to reset and clear the current dealerHand and playerH
 # Invoke the reset method
 Now, when someone clicks the `Play New Game` button, you will need to handle that in your controller and invoke the `reset` method defined in `Game`.
 
-You may need to do additional things
 
-
-
-
-# 
