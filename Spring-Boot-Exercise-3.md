@@ -15,7 +15,7 @@ Get all the functionality for reset appropriately wired up before moving on to t
 
 #  Using Prototype Beans
 
-By default, the scope of a bean is singleton.  What does that mean?  Well, a singleton bean has these 3 characteristics:
+By default, the scope of a bean is singleton - our Game bean is actually a singleton.  What does that mean?  Well, a singleton bean has these 3 characteristics:
 
 1. Single Instance: Only one instance of the bean is created and managed by the Spring container.
 2. Shared Instance: The same instance is reused throughout the application whenever the bean is required.
