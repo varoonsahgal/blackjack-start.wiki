@@ -1,5 +1,7 @@
 # Step 1: Setting up Spring Security
 
+Let's explore Spring Security.  Note that there may be points in this exercise where you have to troubleshoot something - try it and if you get stuck reach out!
+
 First, you need to add Spring Security dependencies to your pom.xml.
 
 ```java
