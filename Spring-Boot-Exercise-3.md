@@ -44,7 +44,9 @@ What is `ObjectFactory`?
 
 `ObjectFactory` is a Spring framework interface used to retrieve beans from the Spring IoC container. It provides a way to get a new instance of a bean whenever needed, especially useful for prototype-scoped beans.
 
-Use Google to help you with this.
+Use Google to help you with this.  This SO article and the Spring docs should help: https://stackoverflow.com/questions/6136261/how-to-produce-prototype-objects-from-singleton-design-help-needed
+
+
 
 # Step 3: Modify your controller 
 Go ahead and modify your controller to use ObjectFactory to get a new instance of the Game bean when starting a new game.
