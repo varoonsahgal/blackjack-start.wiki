@@ -4,18 +4,19 @@ Let's see how to use properties and values in our Blackjack application.
 
 Like any casino table, we will add a minimum bet to our blackjack application.
 
-First, add this to your application.properties file:
+# Step 1 - add a GameConfig class and update the application.properties file
+
+First, add this to your application.properties file - this sets the minimum bet to $10:
 
 ```java
 # Game rules
 game.minimumBet=10
 ```
 
-Go ahead and create a `GameConfig` class, which will be used to bind configuration properties from the application.properties file.  It is part of the application's configuration and should be placed in a package that reflects its purpose.
+Go ahead and create a `GameConfig` class, which will be used to grab configuration values from the application.properties file.  It is part of the application's configuration and should be placed in a package that reflects its purpose.
 
 
-
-So, Your GameConfig class should look like this:
+Your GameConfig class should look like this:
 
 ```java
 package com.intuit.blackjack.config;
@@ -79,6 +80,22 @@ So, in this case any property defined in the application.properties file that st
 # Key Points:
 Property Binding: Automatically binds properties from a properties file to fields in a Java class.
 Prefix: The prefix attribute specifies the prefix of the properties to bind.
+
+# Step 2: Inject the Configuration Class into the Game Class
+We are not going to give you the code for this, but you want to inject the Configuration Class (`GameConfig`) into the Game Class.  Hint: Use the Game constructor to do this.
+
+# Step 3: Update the Controller to Handle Bets
+
+Update your controller to handle bets and pass the bet amount to the initialDeal method.
+
+
+# Step 4: Update the View to Handle Bets
+
+Update your view to include a form for entering the bet amount.  You can keep using Thymeleaf or feel free to add a React view layer as well.
+
+
+
+
 
 
 
