@@ -77,9 +77,9 @@ The @ConfigurationProperties annotation is used to bind the properties defined i
 
 So, in this case any property defined in the application.properties file that starts with the word `game` is  automatically bound to a field in the GameConfig class.
 
-# Key Points:
-Property Binding: Automatically binds properties from a properties file to fields in a Java class.
-Prefix: The prefix attribute specifies the prefix of the properties to bind.
+Some key points here are:
+1. Property Binding: Automatically binds properties from a properties file to fields in a Java class.
+2. Prefix: The prefix attribute specifies the prefix of the properties to bind.
 
 # Step 2: Inject the Configuration Class into the Game Class
 We are not going to give you the code for this, but you want to inject the Configuration Class (`GameConfig`) into the Game Class.  Hint: Use the Game constructor to do this.
@@ -91,10 +91,17 @@ Update your controller to handle bets and pass the bet amount to the initialDeal
 
 # Step 4: Update the View to Handle Bets
 
-Update your view to include a form for entering the bet amount.  You can keep using Thymeleaf or feel free to add a React view layer as well.
+Update your view (the game.html page) to include a form for entering the bet amount.  You can keep using Thymeleaf or feel free to add a React view layer as well.
 
 
 
+
+# Summary of Steps
+1. Define Property: Added game.minimumBet to application.properties.
+2. Bind Property: Created GameConfig class to bind the property.
+3. Inject Config: Injected GameConfig into the Game class and used the minimum bet property.
+4. Update Controller: Updated the controller to handle bets and pass the bet amount to the initialDeal method.
+5. Update View: Updated the view to include a form for entering the bet amount.
 
 
 
