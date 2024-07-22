@@ -4,9 +4,18 @@ Let's see how to use properties and values in our Blackjack application.
 
 Like any casino table, we will add a minimum bet to our blackjack application.
 
+First, add this to your application.properties file:
+
+```java
+# Game rules
+game.minimumBet=10
+```
+
 Go ahead and create a `GameConfig` class, which will be used to bind configuration properties from the application.properties file.  It is part of the application's configuration and should be placed in a package that reflects its purpose.
 
-Your GameConfig class should look like this:
+
+
+So, Your GameConfig class should look like this:
 
 ```java
 package com.intuit.blackjack.config;
@@ -63,9 +72,9 @@ The @Configuration annotation indicates that the class can be used by the Spring
 
 
 # @ConfigurationProperties(prefix = "game")
-The @ConfigurationProperties annotation is used to bind the properties defined in a properties file (like application.properties or application.yml) to a Java class. The prefix attribute specifies the prefix of the properties that should be bound to the fields of the class.
+The @ConfigurationProperties annotation is used to bind the properties defined in a properties file (namely, the application.properties or application.yml file) to a Java class. The prefix attribute specifies the prefix of the properties that should be bound to the fields of the class.
 
-So, in this case the any property defined in the application.properties file that starts with the word `game` is  
+So, in this case any property defined in the application.properties file that starts with the word `game` is  automatically bound to a field in the GameConfig class.
 
 # Key Points:
 Property Binding: Automatically binds properties from a properties file to fields in a Java class.
