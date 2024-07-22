@@ -11,6 +11,8 @@ We will also need a method to reset and clear the current dealerHand and playerH
 # Invoke the reset method
 Now, when someone clicks the `Play New Game` button, you will need to handle that in your controller and invoke the `reset` method defined in `Game`.
 
+Get all the functionality for reset appropriately wired up before moving on to the next section.
+
 #  Using Prototype Beans
 
 By default, the scope of a bean is singleton.  What does that mean?  Well, a singleton bean has these 3 characteristics:
