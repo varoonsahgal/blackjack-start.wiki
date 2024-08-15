@@ -1,4 +1,4 @@
-Navigate to the repository here: https://github.com/varoonsahgal/blackjack-start.    Clone the repo down.
+<! --Navigate to the repository here: https://github.com/varoonsahgal/blackjack-start.    Clone the repo down.
 
 The repo has a main branch but also a remote branch that you can use to play the game via the console.  You can do a `git checkout remotes/origin/consolepom` for that branch to see how to play the game via the console.
 
@@ -7,6 +7,8 @@ Then, run the setup here: https://github.com/varoonsahgal/blackjack-start?tab=re
 Then, to run the game and play it - read the same instructions on running the jar.
 
 Finally, since we will be using the Spring boot version of the pom.xml you will need to do a `git checkout main` to go back to the main branch and from that branch you will start doing the exercises.
+
+-->
 
 If you are not familiar with the rules of blackjack then read the rules here: https://github.com/varoonsahgal/blackjack-start?tab=readme-ov-file#rules-of-blackjack
 
