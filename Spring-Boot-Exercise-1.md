@@ -1,4 +1,5 @@
-<! --Navigate to the repository here: https://github.com/varoonsahgal/blackjack-start.    Clone the repo down.
+<!--
+Navigate to the repository here: https://github.com/varoonsahgal/blackjack-start.    Clone the repo down.
 
 The repo has a main branch but also a remote branch that you can use to play the game via the console.  You can do a `git checkout remotes/origin/consolepom` for that branch to see how to play the game via the console.
 
