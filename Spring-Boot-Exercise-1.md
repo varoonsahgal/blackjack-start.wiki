@@ -81,88 +81,90 @@ Note that we never actually defined component scanning explicitly. This is becau
 By default, this scans classes in the same package or below. In our case, this is the com.intuit.blackjack package and all the packages below it. If we want to scan a specific package, we can specify it using the basePackages attribute.
 
 
-# Building out a web view in Spring
-
-## Step 1
-Now that we've done an overview of the project, your goal is to add a web "view" using Spring Boot to the Blackjack game - because currently it can only be played in the console.  So, you will need to **create a new package called `adapter.in.web` for our web adapter**. This should live in the same `com.intuit.blackjack` package as our other adapter for the console view of the application.  
-
-Remember that we are using hexagonal architecture here - where adapters essentially "adapt" the domain to their respective way of playing the game - whether it's the console or the web view.  This allows for re-use of the domain classes and a much better separation of concerns, along with making it easier to write better tests.
-
-You will notice the `src/main/java/com/intuit/blackjack/BlackjackGameApplication.java` - this is the driving class for Spring boot as you can see from the annotation.
-
-**_You need to:_** add a bean to this class - try to figure out what should be added as a bean.  Hint: take a look at the Blackjack.java class which drives the console "way" of playing the game, as you build out the "web" way/adapter classes.
-
-Then, inside the web package that you create you will need to create a controller class and a web view as well. For the controller class, name it `BlackjackController`.  This is where you will need to define your @PostMapping (s) and @GetMapping (s).  Add methods for `startGame`, `gameView`, `hitCommand`, `doneView`, `standCommand` - and map all of these to either a postmapping or getmapping.
-
-The controller class constructor should be autowired to the bean that you create in the BlackjackGameApplication.java.  We wont tell you exactly what that bean should be, try to figure it out on your own!
-
-Inside your controller, you will need to update the Model as you go to respond to the 
-
-Note that you can use Thymeleaf for your templating engine to construct a simple view.
-
-## Step 1a - building the view
-
-You will need 3 pages for your view:
-
-1. a static starter page which can be your index.html, which is the entrypoint to playing the game - you can simply add a `start game` button here. 
-
-2. a page to play the game in - call it blackjack.html.  Here you will want to display both the dealer cards and the player's cards.  And, you will want to have **buttons for hit and stand **- and handle those in your controller of course.  
-
-This page will also have to reference the Model, which you will have to update in your controller appropriately.
-
-You can use Thymeleaf or React - it's up to you!  But the examples we have covered thus far in the class should be of great help in doing this.
-
-In this page, you will want to direct to another page to display the final outcome of the game once the game is finished.  That will be the 3rd page.
-
-3. The "done" page - shows the outcome of the game.
-
-Note that you will want to utilize `Model` to reflect the **current** list of dealer cards and player cards.  Remember The reference to the Model in Spring MVC controller methods is automatically managed by Spring’s web framework. By providing this and other similar facilities, Spring enables clean, straightforward interactions between controllers and views, emphasizing separation of concerns and making your code easier to manage and maintain.
-
-What Happens Behind the Scenes
-When the Dispatcher Servlet handles a request that comes in to a controller method which declares a Model object as part of it's parameter list:
-
-It checks the method parameters and recognizes the need for a Model object.
-Spring then prepares a Model instance and injects it into the method call.
-Any attributes added to the Model are then available to the view that renders the response.
-
-Also, remember that Spring MVC is included as part of Spring Web.
-
-Note that you can use Thymeleaf for your templating engine to construct a very simple view.  Remember from the material that we have already covered where Thymeleaf will look for files - in the `resources/templates` folder and also `resources/static` for static html files as well.
 
 
 
-Now, you will also need a view helper class that will help you translate from the Game domain class to a view - go ahead and create a class called GameView inside your adapter.in.web folder.  This file will need a static method that will translate a Game object into a view.  You will want something like this - note that you will likely need some helper methods which we have listed here:
 
-```
-public class GameView{ 
+<html><head></head><body><p>Below is a <strong>rewritten, guided student handout</strong> that turns your notes into a <strong>step-by-step exercise</strong>.<br>It intentionally <strong>scaffolds decisions</strong>, gives <strong>just enough code</strong>, and repeatedly ties actions back to <strong>hexagonal architecture</strong> without solving everything for them.</p><p>You can drop this directly into your lab materials.</p><hr><h1>Lab: Adding a Web Adapter to the Blackjack Application (Spring Boot)</h1><h2>Goal</h2><p>The Blackjack application currently supports <strong>one way of playing</strong>: the console.<br>In this lab, you will add a <strong>second adapter</strong> that allows the game to be played through a <strong>web browser</strong> using Spring Boot.</p><p>You will <strong>not</strong> change the domain logic.<br>You will <strong>not</strong> rewrite the game rules.</p><p>Instead, you will <strong>adapt the existing domain</strong> to a new delivery mechanism: the web.</p><p>This is the core idea of <strong>hexagonal architecture</strong>.</p><hr><h2>Architectural Reminder</h2><ul><li><p>The <strong>domain</strong> contains the game rules and state</p></li><li><p><strong>Adapters</strong> translate the domain to a specific interface (console, web, etc.)</p></li><li><p>Spring Boot is <strong>not the architecture</strong></p></li><li><p>Spring Boot is just a <strong>tool used by one adapter</strong></p></li></ul><p>Your job is to add a <strong>web adapter</strong> alongside the existing console adapter.</p><hr><h2>Step 1: Create the Web Adapter Package</h2><p>Create a new package:</p><pre><code>com.intuit.blackjack.adapter.in.web
+</code></pre><p>This should live <strong>next to</strong>:</p><pre><code>com.intuit.blackjack.adapter.in.console
+</code></pre><p>This reinforces that both console and web are <strong>peers</strong>, not layers above the domain.</p><hr><h2>Step 2: Identify the Composition Root for the Web Adapter</h2><p>You already have two ways to start the application:</p><ul><li><p><code inline="">Blackjack.java</code> → manual bootstrap (console)</p></li><li><p><code inline="">BlackjackGameApplication.java</code> → Spring Boot bootstrap (web)</p></li></ul><p>Open:</p><pre><code>src/main/java/com/intuit/blackjack/BlackjackGameApplication.java
+</code></pre><p>You will see:</p><pre><code class="language-java">@SpringBootApplication
+public class BlackjackGameApplication {
 
-  private List<String> dealerCards;
-  private List<String> playerCards;
-
-  public static GameView of(Game game) {
-    //YOU fill in the blanks here
+    public static void main(String[] args) {
+        SpringApplication.run(BlackjackGameApplication.class, args);
     }
-   
-  
-   private static String displayOf(Card card) {
-          //YOU fill in the blanks here
+}
+</code></pre><h3>Your task</h3><p>Add <strong>one or more Spring beans</strong> to this class that:</p><ul><li><p>Create the <strong>Game</strong></p></li><li><p>Wire it together with its dependencies</p></li><li><p>Make it available to the web adapter</p></li></ul><p>💡 <strong>Hint:</strong><br>Look at <code inline="">Blackjack.java</code>.<br>What objects does the console version create manually?</p><p>You are recreating that wiring — but this time, letting Spring manage it.</p><hr><h2>Step 3: Create the Web Controller</h2><p>Inside <code inline="">adapter.in.web</code>, create a controller:</p><pre><code>BlackjackController
+</code></pre><p>Annotate it as a Spring MVC controller.</p><pre><code class="language-java">@Controller
+public class BlackjackController {
+</code></pre><hr><h3>Step 3a: Constructor Injection</h3><p>The controller should <strong>not create the Game itself</strong>.</p><p>Instead, it should receive whatever object you exposed as a bean in<br><code inline="">BlackjackGameApplication</code>.</p><pre><code class="language-java">public BlackjackController(Game game) {
+    this.game = game;
+}
+</code></pre><p>⚠️ If you feel unsure what belongs here — that’s intentional.<br>This step forces you to think about <strong>who owns the Game</strong> in a web-based flow.</p><hr><h2>Step 4: Define the Web Endpoints</h2><p>Your controller must support the following interactions:</p>
+Action | HTTP Method | Responsibility
+-- | -- | --
+Start game | GET or POST | Initialize the game
+Show game | GET | Display current state
+Hit | POST | Player hits
+Stand | POST | Player stands
+Done | GET | Show final outcome
+
+<hr><h3>Required Controller Methods</h3><p>Add <strong>method stubs</strong> for the following:</p><pre><code class="language-java">@GetMapping("/")
+public String startGame() {
+    return "index";
+}
+
+@GetMapping("/game")
+public String gameView(Model model) {
+    // update model
+    return "blackjack";
+}
+
+@PostMapping("/hit")
+public String hitCommand(Model model) {
+    // game.playerHits()
+    return "redirect:/game";
+}
+
+@PostMapping("/stand")
+public String standCommand() {
+    // game.playerStands()
+    return "redirect:/done";
+}
+
+@GetMapping("/done")
+public String doneView(Model model) {
+    // update model with outcome
+    return "done";
+}
+</code></pre><p>Do <strong>not</strong> worry about the implementation yet.<br>Focus on <strong>mapping behavior to URLs</strong>.</p><hr><h2>Step 5: Understanding the Model (Important)</h2><p>Spring MVC automatically provides a <code inline="">Model</code> object to controller methods.</p><p>When you do:</p><pre><code class="language-java">model.addAttribute("gameView", someObject);
+</code></pre><p>Spring:</p><ol><li><p>Creates the <code inline="">Model</code></p></li><li><p>Passes it into your controller method</p></li><li><p>Makes it available to the view (Thymeleaf)</p></li></ol><p>This is how <strong>controllers communicate with views</strong> without coupling.</p><hr><h2>Step 6: Create a View Model (Adapter Responsibility)</h2><p>Your domain objects (<code inline="">Game</code>, <code inline="">Hand</code>, <code inline="">Card</code>) are <strong>not view-friendly</strong>.</p><p>Instead of exposing them directly, you will create a <strong>view helper</strong>.</p><p>Create:</p><pre><code>adapter.in.web.GameView
+</code></pre><hr><h3>GameView Skeleton</h3><pre><code class="language-java">public class GameView {
+
+    private List&lt;String&gt; dealerCards;
+    private List&lt;String&gt; playerCards;
+
+    public static GameView of(Game game) {
+        // Build a view-friendly representation of the game
     }
 
-    public List<String> getDealerCards() {
+    private static String displayOf(Card card) {
+        // Convert a Card into a displayable String
+    }
+
+    public List&lt;String&gt; getDealerCards() {
         return dealerCards;
     }
 
-
-    public List<String> getPlayerCards() {
+    public List&lt;String&gt; getPlayerCards() {
         return playerCards;
     }
-
-
-
-
-```
-
-
-
-
-
+}
+</code></pre><hr><h3>Why this exists</h3><ul><li><p>This class <strong>belongs to the adapter</strong></p></li><li><p>It translates domain → view</p></li><li><p>The domain remains unaware of Spring, HTML, or HTTP</p></li></ul><p>This is hexagonal architecture <strong>in practice</strong>, not theory.</p><hr><h2>Step 7: Create the Views</h2><h3>1️⃣ Entry Page (<code inline="">index.html</code>)</h3><p>Location:</p><pre><code>src/main/resources/static/index.html
+</code></pre><p>Purpose:</p><ul><li><p>Entry point to the game</p></li><li><p>Contains a “Start Game” button</p></li></ul><p>Example:</p><pre><code class="language-html">&lt;form action="/game" method="get"&gt;
+  &lt;button type="submit"&gt;Start Game&lt;/button&gt;
+&lt;/form&gt;
+</code></pre><hr><h3>2️⃣ Game Page (<code inline="">blackjack.html</code>)</h3><p>Location:</p><pre><code>src/main/resources/templates/blackjack.html
+</code></pre><p>This page should:</p><ul><li><p>Display dealer cards</p></li><li><p>Display player cards</p></li><li><p>Show buttons for:</p><ul><li><p>Hit</p></li><li><p>Stand</p></li></ul></li></ul><p>Use the <code inline="">Model</code> attributes populated in the controller.</p><hr><h3>3️⃣ Done Page (<code inline="">done.html</code>)</h3><p>Location:</p><pre><code>src/main/resources/templates/done.html
+</code></pre><p>This page should:</p><ul><li><p>Display the final outcome</p></li><li><p>Show final hands</p></li><li><p>Read data from the Model</p></li></ul><hr><h2>Step 8: Wiring It Together</h2><p>In your controller:</p><ul><li><p>Call domain methods (<code inline="">playerHits</code>, <code inline="">playerStands</code>, etc.)</p></li><li><p>Convert <code inline="">Game</code> → <code inline="">GameView</code></p></li><li><p>Add it to the <code inline="">Model</code></p></li><li><p>Return the appropriate view name</p></li></ul><hr><h2>Final Checkpoint</h2><p>By the end of this lab:</p><ul><li><p>The domain has <strong>not changed</strong></p></li><li><p>Console play still works</p></li><li><p>A web UI exists <strong>alongside</strong> it</p></li><li><p>Spring Boot acts as an <strong>adapter</strong>, not the core</p></li></ul><p>You now have <strong>two ways to play the same game</strong>, backed by the same rules.</p><p>That is the payoff of hexagonal architecture.</p></body></html>
