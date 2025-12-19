@@ -181,3 +181,11 @@ public String doneView(Model model) {
 </code></pre><hr><h3>2️⃣ Game Page (<code inline="">blackjack.html</code>)</h3><p>Location:</p><pre><code>src/main/resources/templates/blackjack.html
 </code></pre><p>This page should:</p><ul><li><p>Display dealer cards</p></li><li><p>Display player cards</p></li><li><p>Show buttons for:</p><ul><li><p>Hit</p></li><li><p>Stand</p></li></ul></li></ul><p>Use the <code inline="">Model</code> attributes populated in the controller.</p><hr><h3>3️⃣ Done Page (<code inline="">done.html</code>)</h3><p>Location:</p><pre><code>src/main/resources/templates/done.html
 </code></pre><p>This page should:</p><ul><li><p>Display the final outcome</p></li><li><p>Show final hands</p></li><li><p>Read data from the Model</p></li></ul><hr><h2>Step 8: Wiring It Together</h2><p>In your controller:</p><ul><li><p>Call domain methods (<code inline="">playerHits</code>, <code inline="">playerStands</code>, etc.)</p></li><li><p>Convert <code inline="">Game</code> → <code inline="">GameView</code></p></li><li><p>Add it to the <code inline="">Model</code></p></li><li><p>Return the appropriate view name</p></li></ul><hr><h2>Final Checkpoint</h2><p>By the end of this lab:</p><ul><li><p>The domain has <strong>not changed</strong></p></li><li><p>Console play still works</p></li><li><p>A web UI exists <strong>alongside</strong> it</p></li><li><p>Spring Boot acts as an <strong>adapter</strong>, not the core</p></li></ul><p>You now have <strong>two ways to play the same game</strong>, backed by the same rules.</p><p>That is the payoff of hexagonal architecture.</p></body></html>
+
+### Solution to this exercise:
+
+In your current repository just run this command (you will likely have to commit your current changes on the branch):
+
+```
+git checkout -b webadaptersolution 5d01de5
+```
