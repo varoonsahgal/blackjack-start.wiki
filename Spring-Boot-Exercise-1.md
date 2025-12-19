@@ -14,6 +14,18 @@ Finally, since we will be using the Spring boot version of the pom.xml you will 
 If you are not familiar with the rules of blackjack then read the rules here: https://github.com/varoonsahgal/blackjack-start?tab=readme-ov-file#rules-of-blackjack
 
 
+To start out this lab run these commands (first create a new directory on your machine you can call it something like `springhexstartercode`):
+
+
+```
+git clone https://github.com/varoonsahgal/blackjack-start.git
+```
+
+Then, we want a specific commit SHA and branch so do this:
+
+```
+git checkout -b spring-starter 0a324f5
+```
 
 ## Maven pom.xml
 
